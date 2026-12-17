@@ -8,40 +8,37 @@ use Models\Curso;
 
 class HomeController extends Controller {
 
-    private $dados;
-    private $aluno;
-
     public function __construct()
     {
         parent::__construct();
 
-        $this->dados = array(
+        $dados = array(
             'info' => array()
         );
 
-        $this->aluno = new Aluno();
+        $aluno = new Aluno();
 
-        if (! $this->aluno->isLogged()) {
+        if (! $aluno->isLogged()) {
             header('Location: ' . BASE_URL . 'login');
             exit;
         }
 
-        $this->aluno->setAluno($_SESSION['lgaluno']);
-        $this->dados['info'] = $this->aluno;
+        $aluno->setAluno($_SESSION['lgaluno']);
+        $dados['info'] = $aluno;
 
-        $this->loadTemplate('header', $this->dados);
+        $this->loadTemplate('header', $dados);
     }
 
     public function index() {
-        $this->dados = [
+        $dados = [
             'cursos' => array()
         ];
 
 
         $cursos = new Curso();
-        $this->dados['cursos'] = $cursos->getCursosDoAluno($this->aluno->getId());
+        $dados['cursos'] = $cursos->getCursosDoAluno($aluno->getId());
 
-        $this->loadView('home', $this->dados);
+        $this->loadView('home', $dados);
     }
 
     public function __destruct()

@@ -5,30 +5,27 @@ namespace Controllers;
 use Core\Controller;
 use Models\Aluno;
 use Models\Curso;
+use Models\Modulos;
 
 class CursosController extends Controller {
-
-    private $dados;
-    private $aluno;
-    private $curso;
 
     public function __construct()
     {
         parent::__construct();
 
-        $this->dados = array(
+        $dados = array(
             'info' => array()
         );
 
-        $this->aluno = new Aluno();
+        $aluno = new Aluno();
 
-        if (! $this->aluno->isLogged())
+        if (! $aluno->isLogged())
             $this->sendTo('login');
 
-        $this->aluno->setAluno($_SESSION['lgaluno']);
-        $this->dados['info'] = $this->aluno;
+        $aluno->setAluno($_SESSION['lgaluno']);
+        $dados['info'] = $aluno;
 
-        $this->loadTemplate('header', $this->dados);
+        $this->loadTemplate('header', $dados);
     }
 
     public function index() 
@@ -43,21 +40,25 @@ class CursosController extends Controller {
 
     public function acessar($id)
     {
-        $this->dados = array(
+        $dados = array(
+            'info' => array(),
             'curso' => array(),
-            'aulas' => array()
+            'modulos' => array()
         );
 
-        $this->aluno = new Aluno();
-        $this->aluno->setAluno($_SESSION['lgaluno']);
+        $aluno = new Aluno();
+        $aluno->setAluno($_SESSION['lgaluno']);
 
-        if ($this->aluno->isInscrito($id)) {
+        if ($aluno->isInscrito($id)) {
 
-            $this->curso = new Curso();
-            $this->curso->setCurso($id);
-            $this->dados['curso'] = $this->curso;
+            $curso = new Curso();
+            $curso->setCurso($id);
+            $dados['curso'] = $curso;
 
-            $this->loadView('curso_entrar', $this->dados);
+            $modulos = new Modulos();
+            $dados['modulos'] = $modulos->getModulos($id);
+
+            $this->loadView('curso_entrar', $dados);
         } else
             $this->sendTo();
         
