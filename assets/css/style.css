@@ -102,7 +102,7 @@ body {
     width: 30%;
     min-height: 300px;
     float: left;
-    background-color: #DDD;
+    background-color: #DDD; 
     overflow-y: scroll;
 }
 
